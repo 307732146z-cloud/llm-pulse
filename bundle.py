@@ -4,7 +4,8 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 root = Path(__file__).resolve().parent
 files = """README.md README.en.md LICENSE CHANGELOG.md CONTRIBUTING.md package.json
 cli.mjs serve.mjs art.mjs cover.mjs verify.mjs verify-v2.mjs verify-random.mjs
-bundle.py tests/pulse.test.mjs docs/method.md
+bundle.py tests/pulse.test.mjs tests/cli.test.mjs docs/method.md examples/b-retest.json
+.gitignore .github/ISSUE_TEMPLATE/bug.md
 .github/ISSUE_TEMPLATE/question.md .github/workflows/test.yml
 dist/app.mjs dist/assessment.mjs dist/english.mjs dist/pulse.mjs dist/quiz.mjs dist/papers.mjs
 dist/style.css dist/index.html dist/bot-blink.png dist/bot-smile.png dist/bot.png dist/cloud.png dist/cloud2.png

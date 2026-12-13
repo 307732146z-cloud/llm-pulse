@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import {randomQuestions,newPaper,randomAttempt,validRandomId,seedOf} from './dist/papers.mjs';
 import {grade,numOf,nextRound,promptFor,parseSubmission,targetFor,paperLink,paperName,validRecord,keyOf,seriesFor,display} from './dist/assessment.mjs';
 
+import {prompt as livePrompt} from './dist/pulse.mjs';
+
 const seq=(from,to)=>Array.from({length:to-from+1},(_,k)=>from+k);
 const count=(s,c)=>s.split(c).length-1;
 function ratio(x,y){
@@ -96,7 +98,9 @@ for(const paper of codes){
   }
   const answers=qs.map(q=>q.n+'='+q.expected).join(',');
   const input={id:take,answers},source=promptFor(take);
-  max=Math.max(max,targetFor(take).length);
+  const liveLength=('https://chatgpt.com/?q='+encodeURIComponent(livePrompt(take,{model:'gpt'}))).length;
+  max=Math.max(max,liveLength,targetFor(take).length);
+  assert(liveLength<2000);
   assert(targetFor(take).length<2000);
   assert(!source.includes(answers));
   const actual=source.split('\n').slice(1,4).join('\n').replaceAll('ANS',answers);

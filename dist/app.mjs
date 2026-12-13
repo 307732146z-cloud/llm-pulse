@@ -1,7 +1,7 @@
 import {firstRound, nextRound, numOf, isAttempt, paperName, parseSubmission, keyOf, grade, display, isOld, forms, dimensions, groupOf} from './assessment.mjs';
 import {newPaper, paperPattern, seedOf, randomAttempt} from './papers.mjs';
 import {newId as legacyId} from './quiz.mjs';
-import {prompt,modelId,models,locale,setting,paperOf,paperURL,record,compare,rounds,items,labelKey} from './pulse.mjs';
+import {prompt,modelId,models,locale,setting,paperOf,paperURL,record,compare,rounds,items} from './pulse.mjs?v=9';
 
 const $=s=>document.querySelector(s);
 const home=$('#home'),report=$('#report'),modal=$('#dialog'),body=$('#details'),start=$('#start');
@@ -17,7 +17,8 @@ const entry=paperPattern.test(shared)?shared:forms.includes(fixed)?fixed:'new';
 let memory=[],planned=[],failed=false,current=null,round,mode=entry,context,toastTimer,legacyLetters;
 function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function save(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
-let lang=locale(params.get('lang')||read('pulse-lang',null));
+// Older shared links were generated in Chinese before the locale option existed.
+let lang=locale(params.get('lang')||((shared||fixed||params.has('m'))?'zh':read('pulse-lang',null)));
 let model=modelId(params.get('m')||read('pulse-model',null));
 if(model==='unknown')model='gpt';
 let note=setting(read('pulse-flavor-'+model,''));
@@ -335,10 +336,13 @@ function help(){
     <h3>Privacy</h3><p>No API key required. Your chat service may count a message. Score links contain answers after #. The last 120 runs stay in this browser. Export or clear them from History.</p>`)+tools(text('copy-quiz',t('查看题目','View test')),text('code',t('输入答题码','Enter code')),text('about',t('开源项目','Source'))));
 }
 function about(){
+  const repo='https://github.com/307732146z-cloud/llm-pulse';
+  const workLink=(url,label)=>`<a class="btn" href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
   dialog(t('关于体检站','About LLM Pulse'),`<h3>LLM Pulse 1.0 · MIT</h3>
     <p>${t('同一卷号会生成相同的题目和顺序。开发者可以在本地复用出题、判分和对比模块，或用命令行验证结果。','A paper ID reproduces the same questions in the same order. Reuse the generator, scorer and comparison module locally or run the CLI.')}</p>
     <p class="small">${t('独立开源项目，由 @Super7268 维护。反馈问题时请只附卷号、题号和预期答案，勿附账号信息。','An independent project by @Super7268. To report a problem, share the paper, item number and expected answer only.')}</p>
-    <a class="btn primary full" href="./llm-pulse-source.zip" download>${t('下载源码和测试','Download source & tests')}</a>
+    ${actions(goLink(repo,t('查看 GitHub','GitHub')),workLink(repo+'/issues/new/choose',t('反馈问题','Report issue')))}
+    <a class="btn full" href="./llm-pulse-source.zip" download>${t('下载源码和测试','Download source & tests')}</a>
     ${tools(`<a class="text-link" href="https://x.com/Super7268" target="_blank" rel="noreferrer">@Super7268</a>`,text('help',t('测试说明','Guide')))}`);
 }
 

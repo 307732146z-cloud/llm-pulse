@@ -37,6 +37,14 @@ test('share links only include the paper and language',()=>{
   const id=randomAttempt('P3033001',42);
   const u=new URL(paperURL(id,'en','https://example.org/quiz/?m=gpt#code'));
   assert.equal(u.search,'?paper=P3033001&lang=en');assert.equal(u.hash,'');
+  assert.equal(new URL(paperURL(id)).search,'?paper=P3033001&lang=zh');
+  assert.equal(new URL(paperURL(fixed,'zh')).search,'?classic=B&lang=zh');
+  for(const lang of ['zh','en']){
+    const text=prompt(id,{lang,model:'gpt'});
+    const resultURL=new URL(text.split('\n')[1].split('](')[1].slice(0,-1));
+    assert.equal(resultURL.searchParams.get('lang'),lang);
+    assert.equal(resultURL.searchParams.get('m'),'gpt');
+  }
   assert.throws(()=>paperURL(id,'zh','javascript:void(0)'));
   assert.throws(()=>createAttempt('Q1'));
 });
@@ -50,6 +58,7 @@ test('ambiguous codes are rejected, equivalent fractions score exactly',()=>{
   assert.equal(record({id:fixed,answers:'oops',time:1}),null);
   assert.equal(setting('<script>Hi</script>').includes('<'),false);
   assert.equal(record({...run(fixed,'x'),model:'constructor'}).model,'unknown');
+  assert.equal(record({...run(fixed,'x'),model:['gpt']}).model,'unknown');
   assert.equal(grade(run(fixed,'gpt')).total,10);
 });
 test('random draws with different seeds cannot be merged',()=>{

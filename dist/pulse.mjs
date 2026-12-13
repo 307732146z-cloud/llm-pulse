@@ -7,7 +7,7 @@ export {nextRound, numOf, dimensions} from './assessment.mjs';
 export const models = Object.freeze({
   gpt:'ChatGPT', claude:'Claude', gemini:'Gemini', deepseek:'DeepSeek', qwen:'Qwen', other:'Other'
 });
-export const modelId = value => Object.hasOwn(models,value) ? value : 'unknown';
+export const modelId = value => typeof value==='string' && Object.hasOwn(models,value) ? value : 'unknown';
 export const locale = value=>value==='en'?'en':'zh';
 export const setting = value=>typeof value==='string'?value.normalize('NFKC').replace(/[^\p{L}\p{M}\p{N} ._+()/-]/gu,'').trim().slice(0,36):'';
 export const paperOf = id=>seedOf(id)||id[0];
@@ -31,14 +31,15 @@ export function paperURL(id,lang='zh',root=base){
   if(!isAttempt(id))throw Error('Invalid attempt');
   const u=rootURL(root);
   u.searchParams.set(seedOf(id)?'paper':'classic',paperOf(id));
-  if(lang==='en')u.searchParams.set('lang','en');
+  // Do not inherit a recipient's previous UI language when sharing a test.
+  u.searchParams.set('lang',locale(lang));
   return u.href;
 }
 export function prompt(id,{lang='zh',model,root=base}={}){
   const url=rootURL(root);
   if(modelId(model)!=='unknown')url.searchParams.set('m',model);
   const en=lang==='en';
-  if(en)url.searchParams.set('lang','en');
+  url.searchParams.set('lang',locale(lang));
   const code=id+'-ANS-Z';
   return [
     en?'No tools. Use fractions for probabilities, X if undetermined. Replace both ANS with 1=value,2=value,...,10=value. Keep -Z. Return only this Markdown link and code:':'不用工具,概率填分数,信息不足填X.两处ANS替换为1=值,2=值,...,10=值(保留-Z).只回链接和备用码:',

@@ -1,6 +1,8 @@
 # LLM Pulse · GPT 体检站
 
-[打开在线版](https://gpt-pulse-check.lithekestrel10.chatgpt.site/) · [English guide](README.en.md) · [评测方法](docs/method.md) · [贡献指南](CONTRIBUTING.md)
+[![自动化测试](https://github.com/307732146z-cloud/llm-pulse/actions/workflows/test.yml/badge.svg)](https://github.com/307732146z-cloud/llm-pulse/actions/workflows/test.yml)
+
+[打开在线版](https://gpt-pulse-check.lithekestrel10.chatgpt.site/) · [English guide](README.en.md) · [评测方法](docs/method.md) · [贡献指南](CONTRIBUTING.md) · [反馈问题](https://github.com/307732146z-cloud/llm-pulse/issues/new/choose)
 
 ![像素机器人与十题挑战](dist/cover.png)
 
@@ -13,23 +15,31 @@
 3. 「同卷复测」保留原题和顺序。「换个模型测同一卷」保留语言和试卷。版本或思考模式可选填。只统计本浏览器中同一份试卷的结果，标签由使用者标注。
 4. 点记录查看历史走势，或导出 JSON。把试卷链接发给朋友时不含答案。成绩链接则含有答题码。
 
-**固定示例** · [随机卷 010623](https://gpt-pulse-check.lithekestrel10.chatgpt.site/?paper=P3010623) · [经典 B 卷](https://gpt-pulse-check.lithekestrel10.chatgpt.site/?classic=B)
+**固定示例** · [随机卷 010623](https://gpt-pulse-check.lithekestrel10.chatgpt.site/?paper=P3010623&lang=zh) · [经典 B 卷](https://gpt-pulse-check.lithekestrel10.chatgpt.site/?classic=B&lang=zh)
 
 ## 本地运行
 
 需要 Node.js 22 或更新版本，无需安装第三方依赖，也无需 API Key。
 
 ```sh
-npm start
-# http://127.0.0.1:4173
 npm test
 node cli.mjs quiz P3010623 zh
 node cli.mjs example | node cli.mjs score
 node cli.mjs score < reply.txt
 node cli.mjs compare < llm-pulse-history.json
+npm start
+# http://127.0.0.1:4173
 ```
 
 示例命令用合成数据让第 4 题出错，输出 90 分。不要把示例统计为模型实测结果。命令行出题后，把模型的完整回复保存成 UTF-8 文本供 `score` 使用。`compare` 默认采用导出数据的首条填空题记录所在试卷，也可以指定该文件中的作答 ID。
+
+## 复现一次分数变化
+
+用 [B 卷的两份模拟答案](examples/b-retest.json) 可以直接检查同卷复测的计算过程，无需连接任何模型。
+
+    node cli.mjs compare < examples/b-retest.json
+
+第一轮 70 分，第二轮 100 分，平均 85 分。第 4、5、7 题各答对一次，其余各答对两次。这个例子演示如何定位具体变化，无法说明某个模型为何失分。
 
 ## 复用出题和判分
 

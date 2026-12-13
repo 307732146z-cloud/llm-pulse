@@ -1,0 +1,22 @@
+{
+  "schema": "llm-pulse/1",
+  "synthetic": true,
+  "results": [
+    {
+      "id": "BV2111111R2",
+      "time": 2,
+      "lang": "zh",
+      "model": "other",
+      "setting": "Example",
+      "answers": "1=17,2=10,3=70,4=5419,5=G,6=A,7=5,8=1/11,9=52,10=X"
+    },
+    {
+      "id": "BV2111111R1",
+      "time": 1,
+      "lang": "zh",
+      "model": "other",
+      "setting": "Example",
+      "answers": "1=17,2=10,3=70,4=9145,5=R,6=A,7=6,8=1/11,9=52,10=X"
+    }
+  ]
+}
