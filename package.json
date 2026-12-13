@@ -1,0 +1,16 @@
+{
+  "name": "llm-pulse-kit",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Reproducible ten-question AI quizzes with bilingual prompts and deterministic local scoring",
+  "license": "MIT",
+  "author": "@Super7268",
+  "exports": "./dist/pulse.mjs",
+  "bin": {"llm-pulse": "./cli.mjs"},
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --check dist/app.mjs && node --test tests/*.test.mjs && node verify.mjs && node verify-v2.mjs && node verify-random.mjs",
+    "start": "node serve.mjs",
+    "bundle": "python3 bundle.py"
+  }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>你的 ChatGPT 能答对几题？｜GPT 体检站</title>
+  <meta name="theme-color" content="#b6e5ff">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="从 40 种题型随机出 10 题，交给你常用的 AI 作答。支持同卷多模型对比、中英文题目、复测和逐题解析。">
+  <meta property="og:title" content="你的 ChatGPT 能答对几题？">
+  <meta property="og:description" content="随机出 10 题，测 5 项能力。自动出分，还可以和朋友测同一卷。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://gpt-pulse-check.lithekestrel10.chatgpt.site/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GPT 体检站的像素机器人和十题挑战">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@Super7268">
+  <meta name="twitter:title" content="你的 ChatGPT 能答对几题？">
+  <meta name="twitter:description" content="随机 10 题，自动出分。换套题再试，或和朋友测同一卷。">
+  <meta name="twitter:image" content="https://gpt-pulse-check.lithekestrel10.chatgpt.site/cover.png">
+  <link rel="icon" type="image/png" href="./heart.png">
+  <link rel="preload" as="image" href="./bot.png">
+  <link rel="stylesheet" href="./style.css?v=8">
+  <script type="module" src="./app.mjs?v=8"></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-die" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3.2" d="M8 8h.01M12 12h.01M16 16h.01"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .1l3-3a5 5 0 0 0-7-7l-1.6 1.6M14 11a5 5 0 0 0-7-.1l-3 3a5 5 0 0 0 7 7l1.6-1.6"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.6 7.4M3 5.5V11h5.4M12 7.5v5l3.2 2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M8.9 9a3.1 3.1 0 1 1 4.7 2.67c-1 .6-1.6 1-1.6 2.33m0 3h.01"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><rect x="1.9" y="5" width="20.2" height="14" rx="2.3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15.3h8"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2 2h6.3l5.2 7.03L19.6 2h2.24l-7.3 8.38L22.5 22h-6.39l-5.7-7.81L3.62 22h-2.2l7.96-9.2L2 2Zm3.1 1.65 11.8 16.7h2.5L7.44 3.65Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12.5" height="13" rx="2.3"/><path d="M15.5 5.5V5a2.5 2.5 0 0 0-2.5-2.5H5A2.5 2.5 0 0 0 2.5 5v8A2.5 2.5 0 0 0 5 15.5h.5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5a10 10 0 0 1 9 1 10 10 0 0 1 9-1v14a10 10 0 0 0-9 1 10 10 0 0 0-9-1zM12 6v14"/></symbol>
+</svg>
+<div class="sky" aria-hidden="true">
+  <div class="cloud one"></div><div class="cloud two"></div><div class="cloud three"></div><div class="cloud four"></div>
+  <div class="meadow"></div>
+</div>
+<header>
+  <a class="brand" href="./"><img src="./heart.png" width="38" height="34" alt="">GPT 体检站</a>
+  <nav aria-label="主导航">
+    <button type="button" class="language" data-action="language" lang="en">EN</button>
+    <button type="button" data-action="history" class="nav-link" aria-label="测试记录"><svg class="i"><use href="#i-history"/></svg><span><span class="wide">测试</span>记录</span></button>
+    <a href="https://x.com/intent/follow?screen_name=Super7268" target="_blank" rel="noopener noreferrer" class="profile" aria-label="在 X 关注 @Super7268"><svg class="i"><use href="#i-x"/></svg><span class="wide">关注</span>@Super7268</a>
+  </nav>
+</header>
+<main>
+  <section id="home" class="home" aria-labelledby="headline">
+    <div class="mascot" aria-hidden="true">
+      <div class="fly"><img class="robot" src="./bot.png" width="68" height="63" alt=""><img class="blink" src="./bot-blink.png" alt=""><img class="question" src="./question.png" alt=""></div>
+      <img class="spark s1" src="./star.png" alt=""><img class="spark s2" src="./star.png" alt=""><img class="spark s3" src="./star.png" alt="">
+      <div class="shadow"></div>
+    </div>
+    <h1 id="headline">你的 ChatGPT <span class="second">能答对<span class="emph">几题</span>？</span></h1>
+    <p class="tagline">ChatGPT 答 10 题，自动出分</p>
+    <button type="button" data-action="model" class="model" id="model"></button>
+    <div class="papers" id="papers" role="group" aria-label="选择试卷"></div>
+    <a class="start" id="start" aria-disabled="true" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" class="play" viewBox="0 0 20 22"><path d="M2 1h4v2h4v2h3v2h3v2h3v4h-3v2h-3v2h-3v2H6v2H2Z" fill="currentColor"/></svg>免费测试</a>
+    <p class="how" id="how">先登录自己的 ChatGPT，发送后点「查看成绩」</p>
+    <div class="tools">
+      <button type="button" data-action="help"><svg class="i"><use href="#i-help"/></svg>测试说明</button>
+      <span></span>
+      <button type="button" data-action="copy-quiz"><svg class="i"><use href="#i-copy"/></svg>复制题目</button>
+      <span></span>
+      <button type="button" data-action="code"><svg class="i"><use href="#i-key"/></svg>输入答题码</button>
+    </div>
+    <button type="button" class="project" data-action="about">LLM Pulse · 开源项目</button>
+    <noscript>此测验需要在浏览器中启用 JavaScript。</noscript>
+  </section>
+  <section class="panel" id="report" aria-live="polite" tabindex="-1" hidden></section>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><button class="close" type="button" data-action="close" aria-label="关闭"><svg class="i"><use href="#i-close"/></svg></button></div>
+  <div id="details"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
